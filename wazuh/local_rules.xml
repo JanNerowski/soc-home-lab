@@ -1,0 +1,21 @@
+<group name="soclab,authentication_failed,bruteforce,">
+  <rule id="100002" level="12" frequency="5" timeframe="60">
+    <if_matched_sid>60122</if_matched_sid>
+    <same_field>win.eventdata.ipAddress</same_field>
+    <description>SOC-Lab: Detected series of failed logon attempts (brute-force/password spraying) from only one IP Address</description>
+    <mitre>
+      <id>T1110</id>
+    </mitre>
+  </rule>
+</group>
+
+<group name="windows,winrm,lateral_movement,">
+  <rule id="100003" level="8">
+    <if_sid>61603</if_sid>
+    <field name="win.eventdata.image" type="pcre2">(?i)wsmprovhost\.exe$</field>
+    <description>WinRM: Launch of wsmprovhost.exe by $(win.eventdata.user) has been detected (possible attacks: evil-winrm / lateral movement)</description>
+    <mitre>
+      <id>T1021.006</id>
+    </mitre>
+  </rule>
+</group>

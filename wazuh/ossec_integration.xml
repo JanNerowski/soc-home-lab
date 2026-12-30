@@ -1,0 +1,22 @@
+<!-- Wycinek z /var/ossec/etc/ossec.conf (wkleić przed </ossec_config>) -->
+
+<command>
+  <name>win-firewall-drop</name>
+  <executable>netsh.exe</executable>
+  <timeout_allowed>yes</timeout_allowed>
+</command>
+
+<active-response>
+  <disabled>no</disabled>
+  <command>win-firewall-drop</command>
+  <location>local</location>
+  <rules_id>100002</rules_id>
+  <timeout>300</timeout>
+</active-response>
+
+<integration>
+  <name>shuffle</name>
+  <hook_url>https://shuffler.io/api/v1/hooks/webhook_*************************</hook_url>
+  <rule_id>100003</rule_id>
+  <alert_format>json</alert_format>
+</integration>

@@ -1,0 +1,3 @@
+{
+  "content": "**WAZUH ALERT**\n**Regula:** $exec.rule_id\n**Severity:** $exec.severity/3 (High)\n**Description:** Detected execution of wsmprovhost.exe (WinRM / evil-winrm)\n**Timestamp:** $exec.timestamp"
+}
